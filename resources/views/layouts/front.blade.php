@@ -172,8 +172,8 @@
                         <span class="material-symbols-outlined text-[22px]">notifications</span>
                         Notifications
                         <span id="desktop-notification-badge"
-                            class="ml-auto inline-flex items-center justify-center bg-primary text-on-primary text-[10px] font-bold rounded-full min-w-[18px] h-[18px] px-1 {{ auth()->user()->unreadNotifications()->count() ? '' : 'hidden' }}">
-                            {{ auth()->user()->unreadNotifications()->count() }}
+                            class="ml-auto inline-flex items-center justify-center bg-primary text-on-primary text-[10px] font-bold rounded-full min-w-[18px] h-[18px] px-1 {{ $unreadNotificationCount ? '' : 'hidden' }}">
+                            {{ $unreadNotificationCount }}
                         </span>
                     </a>
                     <a href="{{ route('dashboard.profile') }}"
@@ -228,7 +228,7 @@
                         class="relative p-2 text-on-surface-variant rounded-lg">
                         <span class="material-symbols-outlined text-[22px]">notifications</span>
                         <span id="mobile-notification-badge"
-                            class="absolute top-1.5 right-1.5 w-2 h-2 bg-primary rounded-full {{ auth()->user()->unreadNotifications()->count() ? '' : 'hidden' }}"></span>
+                            class="absolute top-1.5 right-1.5 w-2 h-2 bg-primary rounded-full {{ $unreadNotificationCount ? '' : 'hidden' }}"></span>
                     </a>
                 @endauth
                 <x-user-menu variant="compact" />

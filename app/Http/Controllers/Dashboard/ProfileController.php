@@ -16,7 +16,7 @@ class ProfileController extends Controller
     public function edit(Request $request)
     {
         $user = $request->user();
-        return view('Dashboard.profile', compact('user'));
+        return view('dashboard.profile', compact('user'));
     }
 
     /**

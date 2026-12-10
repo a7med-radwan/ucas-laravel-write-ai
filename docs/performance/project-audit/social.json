@@ -1,0 +1,27 @@
+[
+  {
+    "check": "bookmark",
+    "status": 302,
+    "persisted_rows": 1
+  },
+  {
+    "check": "unbookmark",
+    "status": 302,
+    "persisted_rows": 0
+  },
+  {
+    "check": "comment",
+    "status": 302,
+    "persisted_rows": 1
+  },
+  {
+    "check": "follow",
+    "status": 302,
+    "persisted_rows": 1
+  },
+  {
+    "check": "unfollow",
+    "status": 302,
+    "persisted_rows": 0
+  }
+]
