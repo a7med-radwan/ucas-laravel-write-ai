@@ -1,0 +1,9 @@
+{
+  "browser.ttfbMs": 342.29999999998836,
+  "browser.fcpMs": 464,
+  "browser.lcpMs": 464,
+  "backend.requestMs": 263.457215,
+  "backend.peakMemMb": 41.0948486328125,
+  "database.queries": 15.0,
+  "database.totalMs": 25.645
+}

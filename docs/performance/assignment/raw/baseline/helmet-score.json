@@ -1,0 +1,25 @@
+{
+  "overall": 96.3,
+  "categories": {
+    "browser": 92.1,
+    "backend": 96.0,
+    "database": 100.0,
+    "load": null
+  },
+  "coveragePct": 37.7,
+  "confidence": "Low",
+  "failedCritical": [],
+  "missing": [
+    "browser.cls",
+    "browser.longTasksMs",
+    "browser.transferKb",
+    "browser.requests",
+    "backend.cpuPeakPct",
+    "database.duplicates",
+    "database.nPlusOne",
+    "load.p95Ms",
+    "load.errorRate",
+    "load.maxSustainableRps"
+  ],
+  "verdict": "INCONCLUSIVE"
+}

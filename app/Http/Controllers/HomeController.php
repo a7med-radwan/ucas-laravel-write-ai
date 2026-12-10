@@ -15,26 +15,21 @@ class HomeController extends Controller
     public function __invoke(Request $request)
     {
         $tag = $request->query('tag');
+        $filtered = is_string($tag) && $tag !== '';
+        $loadPosts = fn () => Post::published()
+            ->with(['category', 'user'])
+            ->when($filtered, fn ($query) => $query->whereHas('tags', function ($query) use ($tag) {
+                $query->where('name', $tag)->orWhere('slug', $tag);
+            }))
+            ->orderByDesc('views')
+            ->paginate(3);
 
         $page = $request->query('page', 1);
-        $key = "home_posts_{$page}";
-        $posts = Cache::get($key);
+        $posts = $filtered
+            ? $loadPosts()
+            : Cache::remember("home_posts_{$page}", now()->addMinutes(2), $loadPosts);
 
-        if (!$posts) {
-            $posts = Post::published()
-                ->with(['category', 'user'])
-                ->when($tag, function ($query, $tag) {
-                    $query->whereHas('tags', function ($query) use ($tag) {
-                        $query->where('name', $tag)
-                            ->orWhere('slug', $tag);
-                    });
-                })
-                ->orderBy('views', 'desc')
-                ->paginate(3);
-            Cache::put($key, $posts, now()->addMinutes(2));
-        }
-
-        $tags = Tag::with('posts')->get();
+        $tags = Tag::all();
 
         $trendingPosts = Post::published()
             ->with(['category', 'user'])

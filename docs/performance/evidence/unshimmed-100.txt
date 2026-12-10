@@ -1,0 +1,2 @@
+GET / HTTP 500
+[2026-12-09 21:18:27] local.ERROR: Class "App\Models\Category" not found {"exception":"[object] (Error(code: 0): Class \"App\\Models\\Category\" not found at /workspace/ucas-laravel-write-ai/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Concerns/HasRelationships.php:1052)

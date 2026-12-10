@@ -1,0 +1,270 @@
+[
+  {
+    "published_posts": 100,
+    "sequences": [
+      [
+        {
+          "url": "/",
+          "status": 200,
+          "posts": [
+            "audit-post-0100",
+            "audit-post-0099",
+            "audit-post-0098"
+          ],
+          "cache_keys": [
+            "write_ai_targetedhome_posts_1"
+          ]
+        },
+        {
+          "url": "/?tag=audit-alpha",
+          "status": 200,
+          "posts": [
+            "audit-post-0099",
+            "audit-post-0097",
+            "audit-post-0095"
+          ],
+          "cache_keys": [
+            "write_ai_targetedhome_posts_1"
+          ]
+        },
+        {
+          "url": "/?tag=audit-beta",
+          "status": 200,
+          "posts": [
+            "audit-post-0100",
+            "audit-post-0098",
+            "audit-post-0096"
+          ],
+          "cache_keys": [
+            "write_ai_targetedhome_posts_1"
+          ]
+        }
+      ],
+      [
+        {
+          "url": "/?tag=audit-beta",
+          "status": 200,
+          "posts": [
+            "audit-post-0100",
+            "audit-post-0098",
+            "audit-post-0096"
+          ],
+          "cache_keys": []
+        },
+        {
+          "url": "/?tag=audit-alpha",
+          "status": 200,
+          "posts": [
+            "audit-post-0099",
+            "audit-post-0097",
+            "audit-post-0095"
+          ],
+          "cache_keys": []
+        },
+        {
+          "url": "/",
+          "status": 200,
+          "posts": [
+            "audit-post-0100",
+            "audit-post-0099",
+            "audit-post-0098"
+          ],
+          "cache_keys": [
+            "write_ai_targetedhome_posts_1"
+          ]
+        }
+      ]
+    ],
+    "extra_checks": [
+      {
+        "url": "/?tag=Audit+Alpha",
+        "status": 200,
+        "posts": [
+          "audit-post-0099",
+          "audit-post-0097",
+          "audit-post-0095"
+        ],
+        "cache_keys": [
+          "write_ai_targetedhome_posts_1"
+        ]
+      },
+      {
+        "url": "/?tag=audit-alpha&page=2",
+        "status": 200,
+        "posts": [
+          "audit-post-0093",
+          "audit-post-0091",
+          "audit-post-0089"
+        ],
+        "cache_keys": [
+          "write_ai_targetedhome_posts_1"
+        ]
+      },
+      {
+        "url": "/?tag=audit-beta&page=2",
+        "status": 200,
+        "posts": [
+          "audit-post-0094",
+          "audit-post-0092",
+          "audit-post-0090"
+        ],
+        "cache_keys": [
+          "write_ai_targetedhome_posts_1"
+        ]
+      },
+      {
+        "url": "/?page=2",
+        "status": 200,
+        "posts": [
+          "audit-post-0097",
+          "audit-post-0096",
+          "audit-post-0095"
+        ],
+        "cache_keys": [
+          "write_ai_targetedhome_posts_1",
+          "write_ai_targetedhome_posts_2"
+        ]
+      }
+    ],
+    "hidden_posts": [
+      "draft",
+      "future-dated",
+      "soft-deleted"
+    ],
+    "tag_labels_links_selection_and_pagination": "pass"
+  },
+  {
+    "published_posts": 2000,
+    "sequences": [
+      [
+        {
+          "url": "/",
+          "status": 200,
+          "posts": [
+            "audit-post-2000",
+            "audit-post-1999",
+            "audit-post-1998"
+          ],
+          "cache_keys": [
+            "write_ai_targetedhome_posts_1"
+          ]
+        },
+        {
+          "url": "/?tag=audit-alpha",
+          "status": 200,
+          "posts": [
+            "audit-post-1999",
+            "audit-post-1997",
+            "audit-post-1995"
+          ],
+          "cache_keys": [
+            "write_ai_targetedhome_posts_1"
+          ]
+        },
+        {
+          "url": "/?tag=audit-beta",
+          "status": 200,
+          "posts": [
+            "audit-post-2000",
+            "audit-post-1998",
+            "audit-post-1996"
+          ],
+          "cache_keys": [
+            "write_ai_targetedhome_posts_1"
+          ]
+        }
+      ],
+      [
+        {
+          "url": "/?tag=audit-beta",
+          "status": 200,
+          "posts": [
+            "audit-post-2000",
+            "audit-post-1998",
+            "audit-post-1996"
+          ],
+          "cache_keys": []
+        },
+        {
+          "url": "/?tag=audit-alpha",
+          "status": 200,
+          "posts": [
+            "audit-post-1999",
+            "audit-post-1997",
+            "audit-post-1995"
+          ],
+          "cache_keys": []
+        },
+        {
+          "url": "/",
+          "status": 200,
+          "posts": [
+            "audit-post-2000",
+            "audit-post-1999",
+            "audit-post-1998"
+          ],
+          "cache_keys": [
+            "write_ai_targetedhome_posts_1"
+          ]
+        }
+      ]
+    ],
+    "extra_checks": [
+      {
+        "url": "/?tag=Audit+Alpha",
+        "status": 200,
+        "posts": [
+          "audit-post-1999",
+          "audit-post-1997",
+          "audit-post-1995"
+        ],
+        "cache_keys": [
+          "write_ai_targetedhome_posts_1"
+        ]
+      },
+      {
+        "url": "/?tag=audit-alpha&page=2",
+        "status": 200,
+        "posts": [
+          "audit-post-1993",
+          "audit-post-1991",
+          "audit-post-1989"
+        ],
+        "cache_keys": [
+          "write_ai_targetedhome_posts_1"
+        ]
+      },
+      {
+        "url": "/?tag=audit-beta&page=2",
+        "status": 200,
+        "posts": [
+          "audit-post-1994",
+          "audit-post-1992",
+          "audit-post-1990"
+        ],
+        "cache_keys": [
+          "write_ai_targetedhome_posts_1"
+        ]
+      },
+      {
+        "url": "/?page=2",
+        "status": 200,
+        "posts": [
+          "audit-post-1997",
+          "audit-post-1996",
+          "audit-post-1995"
+        ],
+        "cache_keys": [
+          "write_ai_targetedhome_posts_1",
+          "write_ai_targetedhome_posts_2"
+        ]
+      }
+    ],
+    "hidden_posts": [
+      "draft",
+      "future-dated",
+      "soft-deleted"
+    ],
+    "tag_labels_links_selection_and_pagination": "pass"
+  }
+]

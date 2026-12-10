@@ -1,0 +1,6 @@
+state/
+perf-out/
+backups/
+
+__pycache__/
+*.pyc

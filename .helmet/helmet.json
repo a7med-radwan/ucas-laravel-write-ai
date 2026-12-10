@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "helmetVersion": "1.0.0",
+  "agents": [
+    "codex"
+  ],
+  "profiles": [
+    "laravel"
+  ],
+  "commands": {
+    "test": "php artisan test",
+    "lint": "vendor/bin/pint --test",
+    "build": "npm run build",
+    "format": null,
+    "dev": "npm run dev"
+  },
+  "docs": {
+    "dir": "docs",
+    "features": "docs/FEATURES.md",
+    "architecture": "docs/ARCHITECTURE.md",
+    "gotchas": "docs/GOTCHAS.md",
+    "api": "docs/API.md",
+    "database": "docs/DATABASE.md",
+    "testing": "docs/TESTING.md"
+  },
+  "risk": {
+    "highPatterns": [
+      "app/Policies/**",
+      "routes/**",
+      "database/migrations/**",
+      "app/Http/Middleware/**"
+    ]
+  },
+  "guard": {
+    "readonlyCommands": [
+      "php artisan route:list",
+      "php artisan about"
+    ],
+    "testCommands": [
+      "php artisan test",
+      "vendor/bin/pint --test",
+      "vendor/bin/phpunit",
+      "vendor/bin/pest"
+    ],
+    "perfCommands": [
+      "python3 .helmet/perf/http_latency.py",
+      "python3 .helmet/perf/load.py",
+      "python3 .helmet/perf/resources.py",
+      "python3 .helmet/perf/score.py",
+      "node .helmet/perf/bench.mjs",
+      "PERF_ISOLATED=1 php .helmet/profiles/laravel/perf/db-stats.php",
+      "PERF_ISOLATED=1 php .helmet/profiles/laravel/perf/profile-request.php"
+    ],
+    "scopes": {}
+  },
+  "context": {
+    "enabled": true
+  },
+  "perf": {
+    "enabled": true,
+    "config": ".helmet/perf/perf.config.json",
+    "target": "optional; see perf.config.json stages"
+  }
+}
