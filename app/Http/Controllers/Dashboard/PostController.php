@@ -27,16 +27,18 @@ class PostController extends Controller
     {
         $status = $request->query('status', 'published');
 
-        $status_options = array_map(function ($value) {
-            return [
-                'name' => ucfirst($value),
-                'count' => Post::query()->where('status', $value)->count(),
-            ];
-        }, [
-            'published',
-            'draft',
-            'archived',
-        ]);
+        $statuses = ['published', 'draft', 'archived'];
+        $counts = Post::query()
+            ->whereIn('status', $statuses)
+            ->selectRaw('status, COUNT(*) as total')
+            ->groupBy('status')
+            ->toBase()
+            ->pluck('total', 'status');
+
+        $statusOptions = array_map(fn (string $status) => [
+            'name' => ucfirst($status),
+            'count' => $counts->get($status, 0),
+        ], $statuses);
 
         $user = Auth::user();
 
@@ -44,11 +46,11 @@ class PostController extends Controller
         // select * from categories where id in (....)
         $posts = $user->posts()
             ->withTrashed()
-            //->leftJoin('categories', 'posts.category_id', '=', 'categories.id')
+            // ->leftJoin('categories', 'posts.category_id', '=', 'categories.id')
             ->with('category') // Eager loading
             ->select([
                 'posts.*',
-                //'categories.name as category_name',
+                // 'categories.name as category_name',
             ])
             // ->addSelect(
             //     DB::raw('(SELECT COUNT(*) FROM comments WHERE comments.post_id = posts.id) AS comments_count')
@@ -61,7 +63,7 @@ class PostController extends Controller
         return view('dashboard.posts.index', [
             'posts' => $posts,
             'status' => $status,
-            'status_options' => $status_options,
+            'status_options' => $statusOptions,
         ]);
     }
 

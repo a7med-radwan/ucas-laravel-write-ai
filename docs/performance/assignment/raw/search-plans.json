@@ -1,0 +1,368 @@
+[
+  {
+    "size": 100,
+    "term": "rare",
+    "matches": 1,
+    "query": "count",
+    "sql": "SELECT count(*) FROM posts WHERE status = ?\n    AND (published_at IS NULL OR published_at <= ?)\n    AND (title LIKE ? OR content LIKE ?) AND deleted_at IS NULL",
+    "sqlite": "3.53.1",
+    "plan": [
+      "MULTI-INDEX OR",
+      "INDEX 1",
+      "SEARCH posts USING INDEX posts_published_at_index (published_at=?)",
+      "INDEX 2",
+      "SEARCH posts USING INDEX posts_published_at_index (published_at<?)"
+    ],
+    "median_ms": 0.036475,
+    "samples_ms": [
+      0.040075,
+      0.037344,
+      0.035519,
+      0.035606,
+      0.035502,
+      0.03526,
+      0.034922,
+      0.151207,
+      0.0509,
+      0.037526,
+      0.035216,
+      0.051779
+    ]
+  },
+  {
+    "size": 100,
+    "term": "rare",
+    "matches": 1,
+    "query": "page",
+    "sql": "SELECT * FROM posts WHERE status = ?\n    AND (published_at IS NULL OR published_at <= ?)\n    AND (title LIKE ? OR content LIKE ?) AND deleted_at IS NULL ORDER BY views DESC LIMIT 8 OFFSET 0",
+    "sqlite": "3.53.1",
+    "plan": [
+      "MULTI-INDEX OR",
+      "INDEX 1",
+      "SEARCH posts USING INDEX posts_published_at_index (published_at=?)",
+      "INDEX 2",
+      "SEARCH posts USING INDEX posts_published_at_index (published_at<?)",
+      "USE TEMP B-TREE FOR ORDER BY"
+    ],
+    "median_ms": 0.0550875,
+    "samples_ms": [
+      0.147818,
+      0.061558,
+      0.051972,
+      0.050066,
+      0.048615,
+      0.15552,
+      0.054292,
+      0.053568,
+      0.109607,
+      0.105938,
+      0.055883,
+      0.051131
+    ]
+  },
+  {
+    "size": 100,
+    "term": "common",
+    "matches": 100,
+    "query": "count",
+    "sql": "SELECT count(*) FROM posts WHERE status = ?\n    AND (published_at IS NULL OR published_at <= ?)\n    AND (title LIKE ? OR content LIKE ?) AND deleted_at IS NULL",
+    "sqlite": "3.53.1",
+    "plan": [
+      "MULTI-INDEX OR",
+      "INDEX 1",
+      "SEARCH posts USING INDEX posts_published_at_index (published_at=?)",
+      "INDEX 2",
+      "SEARCH posts USING INDEX posts_published_at_index (published_at<?)"
+    ],
+    "median_ms": 0.047138,
+    "samples_ms": [
+      0.049097,
+      0.047353,
+      0.046923,
+      0.114433,
+      0.077833,
+      0.0761,
+      0.044391,
+      0.044647,
+      0.045306,
+      0.04362,
+      0.043763,
+      0.114985
+    ]
+  },
+  {
+    "size": 100,
+    "term": "common",
+    "matches": 100,
+    "query": "page",
+    "sql": "SELECT * FROM posts WHERE status = ?\n    AND (published_at IS NULL OR published_at <= ?)\n    AND (title LIKE ? OR content LIKE ?) AND deleted_at IS NULL ORDER BY views DESC LIMIT 8 OFFSET 0",
+    "sqlite": "3.53.1",
+    "plan": [
+      "MULTI-INDEX OR",
+      "INDEX 1",
+      "SEARCH posts USING INDEX posts_published_at_index (published_at=?)",
+      "INDEX 2",
+      "SEARCH posts USING INDEX posts_published_at_index (published_at<?)",
+      "USE TEMP B-TREE FOR ORDER BY"
+    ],
+    "median_ms": 0.1493845,
+    "samples_ms": [
+      0.15088,
+      0.224672,
+      0.147983,
+      0.13609,
+      0.263332,
+      0.150786,
+      0.153982,
+      0.174999,
+      0.136998,
+      0.136169,
+      0.134937,
+      0.133931
+    ]
+  },
+  {
+    "size": 100,
+    "term": "miss",
+    "matches": 0,
+    "query": "count",
+    "sql": "SELECT count(*) FROM posts WHERE status = ?\n    AND (published_at IS NULL OR published_at <= ?)\n    AND (title LIKE ? OR content LIKE ?) AND deleted_at IS NULL",
+    "sqlite": "3.53.1",
+    "plan": [
+      "MULTI-INDEX OR",
+      "INDEX 1",
+      "SEARCH posts USING INDEX posts_published_at_index (published_at=?)",
+      "INDEX 2",
+      "SEARCH posts USING INDEX posts_published_at_index (published_at<?)"
+    ],
+    "median_ms": 0.0885125,
+    "samples_ms": [
+      0.22721,
+      0.103583,
+      0.085464,
+      0.21036,
+      0.104147,
+      0.088051,
+      0.085883,
+      0.086785,
+      0.112752,
+      0.088974,
+      0.085024,
+      0.085741
+    ]
+  },
+  {
+    "size": 100,
+    "term": "miss",
+    "matches": 0,
+    "query": "page",
+    "sql": "SELECT * FROM posts WHERE status = ?\n    AND (published_at IS NULL OR published_at <= ?)\n    AND (title LIKE ? OR content LIKE ?) AND deleted_at IS NULL ORDER BY views DESC LIMIT 8 OFFSET 0",
+    "sqlite": "3.53.1",
+    "plan": [
+      "MULTI-INDEX OR",
+      "INDEX 1",
+      "SEARCH posts USING INDEX posts_published_at_index (published_at=?)",
+      "INDEX 2",
+      "SEARCH posts USING INDEX posts_published_at_index (published_at<?)",
+      "USE TEMP B-TREE FOR ORDER BY"
+    ],
+    "median_ms": 0.096825,
+    "samples_ms": [
+      0.098719,
+      0.097225,
+      0.177668,
+      0.103106,
+      0.122286,
+      0.096425,
+      0.095992,
+      0.094725,
+      0.094917,
+      0.09621,
+      0.096273,
+      0.121214
+    ]
+  },
+  {
+    "size": 2000,
+    "term": "rare",
+    "matches": 1,
+    "query": "count",
+    "sql": "SELECT count(*) FROM posts WHERE status = ?\n    AND (published_at IS NULL OR published_at <= ?)\n    AND (title LIKE ? OR content LIKE ?) AND deleted_at IS NULL",
+    "sqlite": "3.53.1",
+    "plan": [
+      "MULTI-INDEX OR",
+      "INDEX 1",
+      "SEARCH posts USING INDEX posts_published_at_index (published_at=?)",
+      "INDEX 2",
+      "SEARCH posts USING INDEX posts_published_at_index (published_at<?)"
+    ],
+    "median_ms": 1.2427355,
+    "samples_ms": [
+      1.502607,
+      1.666229,
+      1.374813,
+      1.095857,
+      1.404265,
+      1.086659,
+      1.052087,
+      1.412418,
+      1.222696,
+      1.015329,
+      1.262775,
+      1.11805
+    ]
+  },
+  {
+    "size": 2000,
+    "term": "rare",
+    "matches": 1,
+    "query": "page",
+    "sql": "SELECT * FROM posts WHERE status = ?\n    AND (published_at IS NULL OR published_at <= ?)\n    AND (title LIKE ? OR content LIKE ?) AND deleted_at IS NULL ORDER BY views DESC LIMIT 8 OFFSET 0",
+    "sqlite": "3.53.1",
+    "plan": [
+      "MULTI-INDEX OR",
+      "INDEX 1",
+      "SEARCH posts USING INDEX posts_published_at_index (published_at=?)",
+      "INDEX 2",
+      "SEARCH posts USING INDEX posts_published_at_index (published_at<?)",
+      "USE TEMP B-TREE FOR ORDER BY"
+    ],
+    "median_ms": 1.2046875,
+    "samples_ms": [
+      1.343532,
+      1.334479,
+      1.084782,
+      1.40036,
+      1.974835,
+      1.500059,
+      1.227882,
+      1.091114,
+      1.048622,
+      0.950659,
+      1.181493,
+      0.931725
+    ]
+  },
+  {
+    "size": 2000,
+    "term": "common",
+    "matches": 2000,
+    "query": "count",
+    "sql": "SELECT count(*) FROM posts WHERE status = ?\n    AND (published_at IS NULL OR published_at <= ?)\n    AND (title LIKE ? OR content LIKE ?) AND deleted_at IS NULL",
+    "sqlite": "3.53.1",
+    "plan": [
+      "MULTI-INDEX OR",
+      "INDEX 1",
+      "SEARCH posts USING INDEX posts_published_at_index (published_at=?)",
+      "INDEX 2",
+      "SEARCH posts USING INDEX posts_published_at_index (published_at<?)"
+    ],
+    "median_ms": 1.24559,
+    "samples_ms": [
+      1.336154,
+      1.432136,
+      1.506394,
+      1.177295,
+      1.142873,
+      1.272315,
+      1.174591,
+      1.211758,
+      1.39534,
+      1.218865,
+      1.144217,
+      1.34228
+    ]
+  },
+  {
+    "size": 2000,
+    "term": "common",
+    "matches": 2000,
+    "query": "page",
+    "sql": "SELECT * FROM posts WHERE status = ?\n    AND (published_at IS NULL OR published_at <= ?)\n    AND (title LIKE ? OR content LIKE ?) AND deleted_at IS NULL ORDER BY views DESC LIMIT 8 OFFSET 0",
+    "sqlite": "3.53.1",
+    "plan": [
+      "MULTI-INDEX OR",
+      "INDEX 1",
+      "SEARCH posts USING INDEX posts_published_at_index (published_at=?)",
+      "INDEX 2",
+      "SEARCH posts USING INDEX posts_published_at_index (published_at<?)",
+      "USE TEMP B-TREE FOR ORDER BY"
+    ],
+    "median_ms": 3.0640035,
+    "samples_ms": [
+      2.777568,
+      2.766915,
+      3.118194,
+      3.009813,
+      3.519716,
+      3.152832,
+      2.904509,
+      2.895756,
+      2.855502,
+      3.271562,
+      3.591245,
+      3.251749
+    ]
+  },
+  {
+    "size": 2000,
+    "term": "miss",
+    "matches": 0,
+    "query": "count",
+    "sql": "SELECT count(*) FROM posts WHERE status = ?\n    AND (published_at IS NULL OR published_at <= ?)\n    AND (title LIKE ? OR content LIKE ?) AND deleted_at IS NULL",
+    "sqlite": "3.53.1",
+    "plan": [
+      "MULTI-INDEX OR",
+      "INDEX 1",
+      "SEARCH posts USING INDEX posts_published_at_index (published_at=?)",
+      "INDEX 2",
+      "SEARCH posts USING INDEX posts_published_at_index (published_at<?)"
+    ],
+    "median_ms": 2.308033,
+    "samples_ms": [
+      2.316238,
+      2.122074,
+      2.296426,
+      2.130087,
+      2.285027,
+      2.35907,
+      2.327516,
+      2.299828,
+      2.523621,
+      2.178254,
+      2.638784,
+      2.621795
+    ]
+  },
+  {
+    "size": 2000,
+    "term": "miss",
+    "matches": 0,
+    "query": "page",
+    "sql": "SELECT * FROM posts WHERE status = ?\n    AND (published_at IS NULL OR published_at <= ?)\n    AND (title LIKE ? OR content LIKE ?) AND deleted_at IS NULL ORDER BY views DESC LIMIT 8 OFFSET 0",
+    "sqlite": "3.53.1",
+    "plan": [
+      "MULTI-INDEX OR",
+      "INDEX 1",
+      "SEARCH posts USING INDEX posts_published_at_index (published_at=?)",
+      "INDEX 2",
+      "SEARCH posts USING INDEX posts_published_at_index (published_at<?)",
+      "USE TEMP B-TREE FOR ORDER BY"
+    ],
+    "median_ms": 2.0986515,
+    "samples_ms": [
+      2.365301,
+      2.255033,
+      2.196203,
+      2.146007,
+      2.051296,
+      2.030733,
+      1.989043,
+      2.043021,
+      2.027267,
+      2.669096,
+      2.024993,
+      3.089016
+    ]
+  }
+]

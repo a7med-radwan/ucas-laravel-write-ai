@@ -1,0 +1,2 @@
+GET / HTTP 500
+[2026-12-10 17:59:05] local.ERROR: Class "App\Models\Category" not found {"exception":"[object] (Error(code: 0): Class \"App\\Models\\Category\" not found at /workspace/scratch/write-ai-assignment-baseline.GDtoOE/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Concerns/HasRelationships.php:1052)

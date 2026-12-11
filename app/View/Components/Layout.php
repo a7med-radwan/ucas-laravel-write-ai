@@ -21,6 +21,8 @@ class Layout extends Component
      */
     public function render(): View|Closure|string
     {
-        return view('layouts.front');
+        return view('layouts.front', [
+            'unreadNotificationCount' => auth()->user()?->unreadNotifications()->count() ?? 0,
+        ]);
     }
 }

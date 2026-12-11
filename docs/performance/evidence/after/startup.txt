@@ -1,0 +1,7 @@
+Command: php artisan serve --host=127.0.0.1 --port=3010 --no-reload --no-interaction
+Fixture: 100 published posts, normal Artisan server, before HomeController change
+/workspace/ucas-laravel-write-ai/app/Models/Category.php
+GET / HTTP 200
+href="http://127.0.0.1:3010/posts/audit-post-0100"
+href="http://127.0.0.1:3010/posts/audit-post-0099"
+href="http://127.0.0.1:3010/posts/audit-post-0098"
